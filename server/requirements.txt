@@ -1,0 +1,35 @@
+# Install torch FIRST, from the CUDA index (see README):
+#   pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cu121
+
+# --- serving ---------------------------------------------------------------
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+python-multipart==0.0.20
+pydantic==2.10.4
+
+# --- inference -------------------------------------------------------------
+transformers==4.46.3
+accelerate==1.2.1
+bitsandbytes==0.45.0          # official Windows wheels since 0.43
+safetensors==0.4.5
+sentencepiece==0.2.0
+
+# --- fine-tuning -----------------------------------------------------------
+peft==0.14.0
+datasets==3.2.0
+
+# --- retrieval -------------------------------------------------------------
+sentence-transformers==3.3.1
+rank-bm25==0.2.2
+pypdf==5.1.0
+numpy==1.26.4
+
+# --- multimodal ------------------------------------------------------------
+pillow==11.0.0
+faster-whisper==1.1.0
+
+# --- telemetry & tests -----------------------------------------------------
+nvidia-ml-py==12.560.30
+psutil==6.1.0
+pytest==8.3.4
+httpx==0.28.1
