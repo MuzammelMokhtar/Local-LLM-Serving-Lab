@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --cold: #4d8dff;
+  --warm: #b36be0;
+  --hot: #ff9a3c;
+  --critical: #ff5765;
+}
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  background-color: #101219;
+  /* Faint measurement grid: this is an instrument, so the surface reads as
+     graph paper rather than as decoration. */
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+  background-size: 34px 34px;
+  color: #e9ebf2;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: rgba(77, 141, 255, 0.28); }
+
+@layer components {
+  .panel {
+    @apply rounded-panel border border-line bg-panel;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  }
+  .field {
+    @apply w-full rounded-panel border border-line bg-raised px-3 py-2 text-sm text-ink
+           placeholder:text-muted outline-none;
+  }
+  .field:focus-visible { border-color: var(--cold); box-shadow: 0 0 0 3px rgba(77, 141, 255, 0.18); }
+  .btn {
+    @apply inline-flex items-center gap-2 rounded-panel border border-line bg-raised px-3 py-2
+           text-sm text-ink transition-colors;
+  }
+  .btn:hover:not(:disabled) { border-color: #373d4e; background: #232836; }
+  .btn:disabled { @apply cursor-not-allowed text-muted; opacity: 0.55; }
+  .btn-primary { border-color: rgba(77, 141, 255, 0.5); background: rgba(77, 141, 255, 0.14); }
+  .btn-primary:hover:not(:disabled) { background: rgba(77, 141, 255, 0.22); }
+  .num { @apply font-mono tabular-nums; font-feature-settings: 'zero' 1; }
+  .tag {
+    @apply inline-flex items-center gap-1.5 rounded-pill border border-line bg-raised
+           px-2.5 py-1 font-mono text-[11px] text-muted;
+  }
+}
+
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--cold);
+  outline-offset: 2px;
+}
+
+.scroll::-webkit-scrollbar { width: 10px; height: 10px; }
+.scroll::-webkit-scrollbar-thumb { background: #262b38; border-radius: 99px; border: 3px solid #171a23; }
+.scroll::-webkit-scrollbar-track { background: transparent; }
+
+@keyframes caret { 0%, 45% { opacity: 1; } 55%, 100% { opacity: 0; } }
+.caret { display: inline-block; width: 7px; height: 1.05em; margin-left: 2px;
+  vertical-align: -0.16em; background: var(--cold); animation: caret 1.05s steps(1) infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
